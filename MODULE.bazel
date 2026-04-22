@@ -22,7 +22,7 @@ python.toolchain(python_version = "3.11")
 use_repo(python, "python_3_11")
 
 # Generate requirements_lock.txt from uv.lock at repo phase
-uv_export = use_repo_rule("@ecos-bazel//rules:uv_export.bzl", "uv_export")
+uv_export = use_repo_rule("//bazel:uv_export.bzl", "uv_export")
 uv_export(
     name = "uv_requirements",
     uv_lock = "//:uv.lock",
